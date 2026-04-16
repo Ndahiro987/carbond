@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Auto Clan</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0066cc;
+            --primary-dark: #0052a3;
+            --dark: #0d1117;
+            --gray: #6e7681;
+            --white: #ffffff;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --background: #f0f2f5;
+            --border: #e0e0e0;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--background);
+            color: var(--dark);
+        }
+
+        .header {
+            background: var(--dark);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--primary);
+            font-size: 28px;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 8px;
+        }
+
+        .header-nav a {
+            padding: 10px 20px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .header-nav a:hover,
+        .header-nav a.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+        }
+
+        .header-nav a.active {
+            background: var(--primary);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 40px;
+        }
+
+        .page-header {
+            margin-bottom: 30px;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .page-subtitle {
+            color: var(--gray);
+            margin-top: 8px;
+        }
+
+        .filters-bar {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-group label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray);
+        }
+
+        .filter-select {
+            padding: 10px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            background: var(--white);
+            cursor: pointer;
+        }
+
+        .export-btn {
+            margin-left: auto;
+            padding: 10px 20px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .export-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .stat-icon.primary { background: rgba(0, 102, 204, 0.1); color: var(--primary); }
+        .stat-icon.success { background: rgba(40, 167, 69, 0.1); color: var(--success); }
+        .stat-icon.warning { background: rgba(255, 193, 7, 0.1); color: var(--warning); }
+        .stat-icon.purple { background: rgba(111, 66, 193, 0.1); color: #6f42c1; }
+
+        .stat-change {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .stat-change.up { background: rgba(40, 167, 69, 0.1); color: var(--success); }
+        .stat-change.down { background: rgba(220, 53, 69, 0.1); color: var(--danger); }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .chart-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .chart-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        .charts-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .chart-card.small {
+            padding: 20px;
+        }
+
+        .chart-card.small .chart-container {
+            height: 250px;
+        }
+
+        .data-table {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 14px 24px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--gray);
+            background: var(--background);
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 16px 24px;
+            font-size: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tr:hover {
+            background: var(--background);
+        }
+
+        .customer-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .customer-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .amount {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-badge.completed { background: rgba(40, 167, 69, 0.1); color: var(--success); }
+        .status-badge.active { background: rgba(0, 102, 204, 0.1); color: var(--primary); }
+
+        @media (max-width: 1200px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            .charts-grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 16px;
+                padding: 20px;
+            }
+            .header-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .container {
+                padding: 20px;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .filters-bar {
+                flex-direction: column;
+            }
+            .export-btn {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" class="logo">
+            <i class="fas fa-car"></i>
+            <span>Auto Clan</span>
+        </a>
+        <nav class="header-nav">
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="cars.html">Cars</a>
+            <a href="apply-financing.html" target="_blank">Applications</a>
+            <a href="admin-dashboard.html" target="_blank">Customers</a>
+            <a href="#" class="active">Reports</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Financial Reports</h1>
+            <p class="page-subtitle">Track your car financing business performance and analytics</p>
+        </div>
+
+        <div class="filters-bar">
+            <div class="filter-group">
+                <label>Time Period:</label>
+                <select class="filter-select" id="timePeriod" onchange="updateReports()">
+                    <option value="this-month">This Month</option>
+                    <option value="last-month">Last Month</option>
+                    <option value="this-year" selected>This Year</option>
+                    <option value="all-time">All Time</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Branch:</label>
+                <select class="filter-select">
+                    <option value="">All Branches</option>
+                    <option value="kampala">Kampala</option>
+                    <option value="entebbe">Entebbe</option>
+                    <option value="mbarara">Mbarara</option>
+                </select>
+            </div>
+            <button class="export-btn">
+                <i class="fas fa-download"></i> Export Report
+            </button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon primary">
+                        <i class="fas fa-money-check-alt"></i>
+                    </div>
+                    <span class="stat-change up">+15%</span>
+                </div>
+                <div class="stat-value" id="totalLoans">248</div>
+                <div class="stat-label">Total Loans Issued</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon success">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <span class="stat-change up">+23%</span>
+                </div>
+                <div class="stat-value" id="totalRevenue">UGX 24.8B</div>
+                <div class="stat-label">Total Revenue</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon warning">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <span class="stat-change up">+8%</span>
+                </div>
+                <div class="stat-value" id="totalCustomers">892</div>
+                <div class="stat-label">Total Customers</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon purple">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <span class="stat-change up">+2%</span>
+                </div>
+                <div class="stat-value" id="approvalRate">78%</div>
+                <div class="stat-label">Approval Rate</div>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">Monthly Revenue</h3>
+                </div>
+                <div class="chart-container">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">Loans by Status</h3>
+                </div>
+                <div class="chart-container">
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="charts-grid-2">
+            <div class="chart-card small">
+                <div class="chart-header">
+                    <h3 class="chart-title">Top Car Models</h3>
+                </div>
+                <div class="chart-container">
+                    <canvas id="carsChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card small">
+                <div class="chart-header">
+                    <h3 class="chart-title">Revenue by Month</h3>
+                </div>
+                <div class="chart-container">
+                    <canvas id="revenuePieChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="data-table">
+            <div class="table-header">
+                <h3 class="table-title">Recent Transactions</h3>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Car Model</th>
+                        <th>Loan Amount</th>
+                        <th>Monthly Payment</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="transactionsTable">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Initialize charts when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initRevenueChart();
+            initStatusChart();
+            initCarsChart();
+            initRevenuePieChart();
+            loadTransactions();
+        });
+
+        // Revenue Bar Chart
+        function initRevenueChart() {
+            const ctx = document.getElementById('revenueChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    datasets: [{
+                        label: 'Revenue (UGX Billions)',
+                        data: [1.2, 1.5, 1.8, 2.1, 1.9, 2.4, 2.2, 2.8, 2.5, 2.9, 3.1, 2.8],
+                        backgroundColor: 'rgba(0, 102, 204, 0.8)',
+                        borderColor: '#0066cc',
+                        borderWidth: 1,
+                        borderRadius: 6,
+                        barThickness: 30,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(0, 0, 0, 0.05)' },
+                            ticks: {
+                                callback: function(value) {
+                                    return value + 'B';
+                                }
+                            }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Status Pie Chart
+        function initStatusChart() {
+            const ctx = document.getElementById('statusChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Approved', 'Pending', 'Rejected', 'Completed'],
+                    datasets: [{
+                        data: [156, 42, 50, 189],
+                        backgroundColor: [
+                            '#28a745',
+                            '#ffc107',
+                            '#dc3545',
+                            '#0066cc'
+                        ],
+                        borderWidth: 0,
+                        cutout: '65%',
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                usePointStyle: true,
+                                pointStyle: 'circle'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Top Cars Bar Chart (Horizontal)
+        function initCarsChart() {
+            const ctx = document.getElementById('carsChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Toyota RAV4', 'Toyota Prado', 'Mazda CX-5', 'Toyota Harrier', 'Nissan X-Trail'],
+                    datasets: [{
+                        label: 'Units Sold',
+                        data: [45, 38, 32, 28, 24],
+                        backgroundColor: [
+                            'rgba(0, 102, 204, 0.9)',
+                            'rgba(0, 102, 204, 0.75)',
+                            'rgba(0, 102, 204, 0.6)',
+                            'rgba(0, 102, 204, 0.45)',
+                            'rgba(0, 102, 204, 0.3)'
+                        ],
+                        borderRadius: 6,
+                        barThickness: 20,
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(0, 0, 0, 0.05)' }
+                        },
+                        y: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Revenue Pie Chart
+        function initRevenuePieChart() {
+            const ctx = document.getElementById('revenuePieChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                    datasets: [{
+                        data: [4.5, 6.4, 7.5, 8.8],
+                        backgroundColor: [
+                            '#0066cc',
+                            '#28a745',
+                            '#ffc107',
+                            '#6f42c1'
+                        ],
+                        borderWidth: 0,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 15,
+                                usePointStyle: true,
+                                pointStyle: 'circle'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Load recent transactions
+        function loadTransactions() {
+            const transactions = [
+                { name: "John Kamara", car: "Toyota RAV4 Hybrid", amount: 165000000, monthly: 3200000, status: "active", date: "2024-01-15" },
+                { name: "Sarah Nakato", car: "Mazda CX-5 Skyactiv", amount: 125000000, monthly: 2400000, status: "completed", date: "2024-01-14" },
+                { name: "Michael Tumusiime", car: "Toyota Harrier 2.0T", amount: 185000000, monthly: 3600000, status: "active", date: "2024-01-14" },
+                { name: "Grace Atuhaire", car: "Toyota Prado TX", amount: 225000000, monthly: 4400000, status: "completed", date: "2024-01-13" },
+                { name: "David Okello", car: "Nissan X-Trail", amount: 135000000, monthly: 2600000, status: "completed", date: "2024-01-13" },
+            ];
+
+            const tbody = document.getElementById('transactionsTable');
+            tbody.innerHTML = transactions.map(t => `
+                <tr>
+                    <td>
+                        <div class="customer-cell">
+                            <div class="customer-avatar">${t.name.split(' ').map(n => n[0]).join('')}</div>
+                            <span>${t.name}</span>
+                        </div>
+                    </td>
+                    <td>${t.car}</td>
+                    <td class="amount">UGX ${(t.amount / 1000000).toFixed(0)}M</td>
+                    <td>UGX ${(t.monthly / 1000000).toFixed(1)}M</td>
+                    <td><span class="status-badge ${t.status}">${t.status.charAt(0).toUpperCase() + t.status.slice(1)}</span></td>
+                    <td>${t.date}</td>
+                </tr>
+            `).join('');
+        }
+
+        function updateReports() {
+            const period = document.getElementById('timePeriod').value;
+            console.log('Updating reports for:', period);
+        }
+    </script>
+</body>
+</html>

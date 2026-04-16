@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Loan Calculator - Auto Clan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0066cc;
+            --primary-dark: #0052a3;
+            --dark: #0d1117;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            color: var(--dark);
+        }
+
+        .header {
+            background: var(--dark);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .logo i { color: var(--primary); }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--white);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .calculator-container {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 900px;
+            margin: 40px auto;
+            overflow: hidden;
+        }
+
+        .calculator-header {
+            background: #0d1117;
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        .calculator-header h1 {
+            color: #fff;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .calculator-header p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 8px;
+        }
+
+        .calculator-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .inputs-section {
+            padding: 40px;
+        }
+
+        .input-group {
+            margin-bottom: 24px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #0066cc;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 14px 16px 14px 45px;
+            font-size: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 16px;
+            background: #0066cc;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .calculate-btn:hover {
+            background: #0052a3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 102, 204, 0.4);
+        }
+
+        .results-section {
+            background: #f8f9fa;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .results-header h2 {
+            color: #333;
+            font-size: 22px;
+        }
+
+        .monthly-payment {
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .monthly-payment h3 {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .monthly-payment .amount {
+            color: #fff;
+            font-size: 36px;
+            font-weight: 800;
+        }
+
+        .monthly-payment .period {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .breakdown {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .breakdown-row:last-child {
+            border-bottom: none;
+        }
+
+        .breakdown-row span:first-child {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .breakdown-row span:last-child {
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .breakdown-row.total {
+            border-top: 2px solid #0066cc;
+            margin-top: 8px;
+            padding-top: 16px;
+        }
+
+        .breakdown-row.total span {
+            font-size: 16px;
+            color: #0066cc !important;
+        }
+
+        @media (max-width: 768px) {
+            .calculator-body {
+                grid-template-columns: 1fr;
+            }
+
+            .inputs-section {
+                padding: 30px;
+            }
+
+            .results-section {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <i class="fas fa-car"></i>
+                <span>Auto Clan</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="cars.html">Cars</a>
+                <a href="loan-calculator.html" class="active">Calculator</a>
+                <a href="services.html">Services</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="calculator-container">
+        <div class="calculator-header">
+            <h1><i class="fas fa-calculator"></i> Car Loan Calculator</h1>
+            <p>Calculate your monthly financing payments</p>
+        </div>
+        <div class="calculator-body">
+            <div class="inputs-section">
+                <div class="input-group">
+                    <label>Car Price (UGX)</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-car"></i>
+                        <input type="number" id="carPrice" placeholder="Enter car price">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Down Payment (UGX)</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <input type="number" id="deposit" placeholder="Enter deposit amount">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Interest Rate (% per year)</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-percent"></i>
+                        <input type="number" id="interestRate" placeholder="Enter interest rate" value="12" step="0.1">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Loan Period (months)</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-calendar"></i>
+                        <select id="loanPeriod">
+                            <option value="12">12 months</option>
+                            <option value="24">24 months</option>
+                            <option value="36" selected>36 months</option>
+                            <option value="48">48 months</option>
+                            <option value="60">60 months</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="calculate-btn" onclick="calculateLoan()">
+                    <i class="fas fa-calculator"></i> Calculate Payment
+                </button>
+            </div>
+            <div class="results-section">
+                <div class="results-header">
+                    <h2>Payment Summary</h2>
+                </div>
+                <div class="monthly-payment">
+                    <h3>Monthly Payment</h3>
+                    <div class="amount" id="monthlyPayment">--</div>
+                    <div class="period" id="periodText">Enter values to calculate</div>
+                </div>
+                <div class="breakdown">
+                    <div class="breakdown-row">
+                        <span>Car Price</span>
+                        <span id="resultCarPrice">--</span>
+                    </div>
+                    <div class="breakdown-row">
+                        <span>Down Payment</span>
+                        <span id="resultDeposit">--</span>
+                    </div>
+                    <div class="breakdown-row">
+                        <span>Loan Amount</span>
+                        <span id="loanAmount">--</span>
+                    </div>
+                    <div class="breakdown-row">
+                        <span>Total Interest</span>
+                        <span id="totalInterest">--</span>
+                    </div>
+                    <div class="breakdown-row total">
+                        <span>Total Payment</span>
+                        <span id="totalPayment">--</span>
+                    </div>
+                </div>
+                <div style="margin-top: 25px; display: flex; gap: 10px; flex-wrap: wrap;">
+                    <a href="apply-financing.html" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 20px; background: var(--primary); color: #fff; text-decoration: none; border-radius: 10px; font-weight: 600; transition: all 0.3s; min-width: 150px;">
+                        <i class="fas fa-file-signature"></i> Apply Now
+                    </a>
+                    <a href="cars.html" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 20px; background: var(--dark); color: #fff; text-decoration: none; border-radius: 10px; font-weight: 600; transition: all 0.3s; min-width: 150px;">
+                        <i class="fas fa-car"></i> Browse Cars
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if user is logged in
+        const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+
+        if (!isLoggedIn) {
+            alert('Please login or register to use the loan calculator');
+            window.location.href = 'auth.html?redirect=loan-calculator.html';
+        }
+
+        function calculateLoan() {
+            const carPrice = parseFloat(document.getElementById('carPrice').value) || 0;
+            const deposit = parseFloat(document.getElementById('deposit').value) || 0;
+            const interestRate = parseFloat(document.getElementById('interestRate').value) || 0;
+            const loanPeriod = parseInt(document.getElementById('loanPeriod').value) || 36;
+            
+            const loanAmount = carPrice - deposit;
+            
+            if (loanAmount <= 0) {
+                alert('Loan amount must be greater than 0. Please increase the car price or decrease the deposit.');
+                return;
+            }
+            
+            const monthlyRate = interestRate / 100 / 12;
+            let monthlyPayment;
+            
+            if (monthlyRate === 0) {
+                monthlyPayment = loanAmount / loanPeriod;
+            } else {
+                monthlyPayment = loanAmount * (monthlyRate * Math.pow(1 + monthlyRate, loanPeriod)) / 
+                                 (Math.pow(1 + monthlyRate, loanPeriod) - 1);
+            }
+            
+            const totalPayment = monthlyPayment * loanPeriod;
+            const totalInterest = totalPayment - loanAmount;
+            
+            document.getElementById('monthlyPayment').textContent = 'UGX ' + Math.round(monthlyPayment).toLocaleString();
+            document.getElementById('periodText').textContent = 'for ' + loanPeriod + ' months';
+            document.getElementById('resultCarPrice').textContent = 'UGX ' + carPrice.toLocaleString();
+            document.getElementById('resultDeposit').textContent = 'UGX ' + deposit.toLocaleString();
+            document.getElementById('loanAmount').textContent = 'UGX ' + loanAmount.toLocaleString();
+            document.getElementById('totalInterest').textContent = 'UGX ' + Math.round(totalInterest).toLocaleString();
+            document.getElementById('totalPayment').textContent = 'UGX ' + Math.round(totalPayment).toLocaleString();
+        }
+
+        // Real-time calculation
+        document.getElementById('carPrice').addEventListener('input', calculateLoan);
+        document.getElementById('deposit').addEventListener('input', calculateLoan);
+        document.getElementById('interestRate').addEventListener('input', calculateLoan);
+        document.getElementById('loanPeriod').addEventListener('change', calculateLoan);
+    </script>
+</body>
+</html>

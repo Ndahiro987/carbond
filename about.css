@@ -1,0 +1,439 @@
+/* ==================== ABOUT PAGE STYLES ==================== */
+
+.page-header {
+    position: relative;
+    padding: 160px 0 80px;
+    background: linear-gradient(135deg, var(--dark) 0%, #1a2332 100%);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.page-header h1 {
+    font-size: 52px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 16px;
+}
+
+.page-header p {
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.breadcrumb a {
+    color: rgba(255, 255, 255, 0.7);
+    transition: var(--transition);
+}
+
+.breadcrumb a:hover {
+    color: var(--primary);
+}
+
+.breadcrumb i {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.breadcrumb span {
+    color: var(--primary);
+    font-weight: 500;
+}
+
+/* ==================== ABOUT HERO ==================== */
+.about-hero {
+    padding: 100px 0;
+    background: var(--background);
+}
+
+.about-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.about-hero-content .section-title {
+    font-size: 38px;
+    margin-bottom: 24px;
+}
+
+.about-hero-content p {
+    font-size: 17px;
+    color: var(--gray);
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.about-hero-content .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 1px solid #e6e8eb;
+}
+
+.about-hero-image img {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-hover);
+}
+
+/* ==================== MISSION VISION ==================== */
+.mission-vision {
+    padding: 100px 0;
+    background: var(--white);
+}
+
+.mv-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.mv-card {
+    padding: 40px;
+    background: var(--background);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.mv-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow);
+}
+
+.mv-icon {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: var(--primary);
+    background: rgba(230, 57, 70, 0.1);
+    border-radius: 50%;
+    margin: 0 auto 24px;
+}
+
+.mv-card h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 16px;
+}
+
+.mv-card p {
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 1.7;
+}
+
+/* ==================== COMPANY STATS ==================== */
+.company-stats {
+    padding: 80px 0;
+    background: var(--dark);
+}
+
+.stats-grid {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    flex-wrap: wrap;
+}
+
+.stats-item {
+    text-align: center;
+}
+
+.stats-item i {
+    font-size: 40px;
+    color: var(--primary);
+    margin-bottom: 16px;
+}
+
+.stats-number {
+    display: block;
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 8px;
+}
+
+.stats-label {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* ==================== TIMELINE ==================== */
+.timeline {
+    padding: 100px 0;
+    background: var(--background);
+}
+
+.timeline-wrapper {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.timeline-wrapper::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--primary), var(--primary-dark));
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    padding: 30px 0;
+    width: 50%;
+}
+
+.timeline-item:nth-child(odd) {
+    margin-left: auto;
+    justify-content: flex-start;
+}
+
+.timeline-item:nth-child(even) {
+    justify-content: flex-end;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    background: var(--primary);
+    border: 4px solid var(--white);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+.timeline-content {
+    background: var(--white);
+    padding: 24px 32px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    max-width: 350px;
+    margin: 0 40px;
+}
+
+.timeline-year {
+    display: inline-block;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    background: rgba(230, 57, 70, 0.1);
+    border-radius: 50px;
+    margin-bottom: 12px;
+}
+
+.timeline-content h4 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 8px;
+}
+
+.timeline-content p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.6;
+}
+
+/* ==================== TEAM SECTION ==================== */
+.team-section {
+    padding: 100px 0;
+    background: var(--white);
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.team-card {
+    background: var(--background);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.team-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow);
+}
+
+.team-image {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 20px;
+}
+
+.team-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--primary);
+}
+
+.team-social {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) translateY(50%);
+    display: flex;
+    gap: 8px;
+    background: var(--white);
+    padding: 8px;
+    border-radius: 50px;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.team-card:hover .team-social {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.team-social a {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: var(--dark);
+    background: var(--background);
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+.team-social a:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.team-card h4 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 4px;
+}
+
+.team-role {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.team-card p {
+    font-size: 14px;
+    color: var(--gray);
+}
+
+/* ==================== PARTNERS ==================== */
+.partners {
+    padding: 80px 0;
+    background: var(--background);
+}
+
+.partners-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+    flex-wrap: wrap;
+    opacity: 0.7;
+}
+
+.partner-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.partner-logo i {
+    font-size: 36px;
+    color: var(--gray);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+    .about-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .mv-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-grid {
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-header h1 {
+        font-size: 36px;
+    }
+    
+    .about-hero-content .hero-stats {
+        flex-direction: column;
+        gap: 24px;
+    }
+    
+    .timeline-wrapper::before {
+        left: 20px;
+    }
+    
+    .timeline-item {
+        width: 100%;
+        justify-content: flex-end !important;
+        padding-left: 50px;
+    }
+    
+    .timeline-dot {
+        left: 20px;
+    }
+    
+    .timeline-content {
+        margin: 0;
+        max-width: 100%;
+    }
+    
+    .partners-grid {
+        gap: 30px;
+    }
+}

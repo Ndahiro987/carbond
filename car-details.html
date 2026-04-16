@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mazda CX-5 - Auto Clan Ventures</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #e63946; --dark: #0d1117; --gray: #6e7681; --background: #f8f9fa; --white: #ffffff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--background); }
+        
+        .header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: var(--dark); padding: 0 20px; }
+        .navbar { display: flex; align-items: center; justify-content: space-between; height: 80px; }
+        .logo { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 800; color: var(--white); }
+        .logo i { color: var(--primary); }
+        
+        .car-details-section { padding: 120px 0 60px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        .breadcrumb { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; font-size: 14px; color: var(--gray); }
+        .breadcrumb a { color: var(--gray); }
+        .breadcrumb a:hover { color: var(--primary); }
+        
+        .details-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; }
+        
+        .gallery { margin-bottom: 24px; }
+        .main-image { width: 100%; height: 400px; object-fit: cover; border-radius: 16px; }
+        .thumbnails { display: flex; gap: 12px; margin-top: 12px; }
+        .thumbnail { width: 80px; height: 60px; object-fit: cover; border-radius: 8px; cursor: pointer; opacity: 0.6; transition: 0.3s; }
+        .thumbnail:hover, .thumbnail.active { opacity: 1; }
+        
+        .car-info { background: var(--white); padding: 32px; border-radius: 16px; box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+        .car-brand { font-size: 14px; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; }
+        .car-title { font-size: 32px; font-weight: 700; color: var(--dark); margin: 8px 0 16px; }
+        
+        .price-tag { font-size: 36px; font-weight: 800; color: var(--primary); margin-bottom: 24px; }
+        .price-tag span { font-size: 18px; font-weight: 400; color: var(--gray); }
+        
+        .specs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid #e6e8eb; }
+        .spec-item { display: flex; align-items: center; gap: 12px; }
+        .spec-item i { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--background); border-radius: 8px; color: var(--primary); }
+        .spec-item div { font-size: 14px; }
+        .spec-item .spec-label { color: var(--gray); }
+        .spec-item .spec-value { font-weight: 600; color: var(--dark); }
+        
+        .action-buttons { display: flex; gap: 12px; margin-bottom: 24px; }
+        .btn-primary { flex: 1; padding: 16px; font-size: 16px; background: var(--primary); color: var(--white); border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
+        .btn-primary:hover { background: #c1121f; }
+        .btn-outline { flex: 1; padding: 16px; font-size: 16px; background: transparent; color: var(--primary); border: 2px solid var(--primary); border-radius: 8px; cursor: pointer; font-weight: 600; }
+        .btn-outline:hover { background: var(--primary); color: var(--white); }
+        
+        .contact-options { display: flex; gap: 12px; }
+        .contact-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px; background: var(--background); border-radius: 8px; color: var(--dark); font-size: 14px; font-weight: 500; cursor: pointer; }
+        .contact-btn:hover { background: var(--primary); color: var(--white); }
+        
+        .tabs-section { margin-top: 40px; }
+        .tabs { display: flex; gap: 32px; border-bottom: 1px solid #e6e8eb; margin-bottom: 24px; }
+        .tab { padding: 16px 0; font-size: 16px; font-weight: 600; color: var(--gray); cursor: pointer; position: relative; }
+        .tab.active { color: var(--primary); }
+        .tab.active::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background: var(--primary); }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        .features-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .feature-item { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--dark); }
+        .feature-item i { color: var(--primary); }
+        
+        .specs-table { width: 100%; border-collapse: collapse; }
+        .specs-table tr:nth-child(odd) { background: var(--background); }
+        .specs-table td { padding: 16px; }
+        .specs-table td:first-child { font-weight: 600; color: var(--gray); width: 40%; }
+        
+        @media (max-width: 1024px) { .details-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="navbar">
+            <a href="index.html" class="logo">
+                <i class="fas fa-car"></i>
+                <span>Auto Clan</span>
+            </a>
+        </div>
+    </header>
+
+    <section class="car-details-section">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="cars.html">Cars</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Mazda CX-5</span>
+            </div>
+            
+            <div class="details-grid">
+                <div class="gallery">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Mazda_CX-5_2018.jpg/800px-Mazda_CX-5_2018.jpg" alt="Mazda CX-5" class="main-image">
+                    <div class="thumbnails">
+                        <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=100&h=80&fit=crop" class="thumbnail active">
+                        <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=100&h=80&fit=crop" class="thumbnail">
+                        <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=100&h=80&fit=crop" class="thumbnail">
+                    </div>
+                </div>
+                
+                <div class="car-info">
+                    <span class="car-brand">Mazda</span>
+                    <h1 class="car-title">CX-5 2.5L Skyactiv</h1>
+                    <div class="price-tag">UGX 125,000,000 <span>/ negotiable</span></div>
+                    
+                    <div class="specs-grid">
+                        <div class="spec-item">
+                            <i class="fas fa-calendar"></i>
+                            <div>
+                                <div class="spec-label">Year</div>
+                                <div class="spec-value">2023</div>
+                            </div>
+                        </div>
+                        <div class="spec-item">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <div>
+                                <div class="spec-label">Mileage</div>
+                                <div class="spec-value">45,000 km</div>
+                            </div>
+                        </div>
+                        <div class="spec-item">
+                            <i class="fas fa-gas-pump"></i>
+                            <div>
+                                <div class="spec-label">Fuel</div>
+                                <div class="spec-value">Petrol</div>
+                            </div>
+                        </div>
+                        <div class="spec-item">
+                            <i class="fas fa-cog"></i>
+                            <div>
+                                <div class="spec-label">Transmission</div>
+                                <div class="spec-value">Automatic</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="checkLoginAndProceed('apply-financing.html')"><i class="fas fa-shopping-cart"></i> Buy Now</button>
+                        <button class="btn-outline" onclick="checkLoginAndProceed('contact.html')"><i class="fas fa-file-invoice"></i> Request Quote</button>
+                    </div>
+                    
+                    <div class="contact-options">
+                        <a href="tel:+256772123456" class="contact-btn"><i class="fas fa-phone"></i> Call</a>
+                        <a href="#" class="contact-btn"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                        <a href="mailto:info@autoclan.co.ug" class="contact-btn"><i class="fas fa-envelope"></i> Email</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tabs-section">
+                <div class="tabs">
+                    <div class="tab active">Description</div>
+                    <div class="tab">Specifications</div>
+                    <div class="tab">Features</div>
+                </div>
+                
+                <div class="tab-content active">
+                    <h3>About this car</h3>
+                    <p style="margin-top: 12px; color: var(--gray); line-height: 1.8;">
+                        This is a premium Mazda CX-5 in excellent condition, imported directly from Japan. 
+                        The vehicle features the powerful 2.5L Skyactiv engine paired with smooth automatic transmission. 
+                        Well maintained with full service history. All import duties and taxes cleared. Ready to drive.
+                    </p>
+                </div>
+                
+                <div class="tab-content">
+                    <table class="specs-table">
+                        <tr><td>Make</td><td>Mazda</td></tr>
+                        <tr><td>Model</td><td>CX-5</td></tr>
+                        <tr><td>Year</td><td>2023</td></tr>
+                        <tr><td>Engine</td><td>2.5L Petrol</td></tr>
+                        <tr><td>Transmission</td><td>Automatic</td></tr>
+                        <tr><td>Mileage</td><td>45,000 km</td></tr>
+                        <tr><td>Fuel Type</td><td>Petrol</td></tr>
+                        <tr><td>Drive Type</td><td>2WD</td></tr>
+                        <tr><td>Color</td><td>Soul Red Crystal</td></tr>
+                    </table>
+                </div>
+                
+                <div class="tab-content">
+                    <div class="features-list">
+                        <div class="feature-item"><i class="fas fa-check"></i> Leather Seats</div>
+                        <div class="feature-item"><i class="fas fa-check"></i> Sunroof</div>
+                        <div class="feature-item"><i class="fas fa-check"></i> Navigation System</div>
+                        <div class="feature-item"><i class="fas fa-check"></i> Reverse Camera</div>
+                        <div class="feature-item"><i class="fas fa-check"></i> Bluetooth</div>
+                        <div class="feature-item"><i class="fas fa-check"></i> Adaptive Cruise Control</div>
+                        <div class="feature-item"><i class="fas fa-check"></i> Lane Departure Warning</div>
+                        <div class="feature-item"><i class="fas fa-check"></i> Apple CarPlay</div>
+                        <div class="feature-item"><i class="fas fa-check"></i> Android Auto</div>
+                        <div class="feature-item"><i class="fas fa-check"></i> LED Headlights</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <script>
+        // Check if user is logged in before allowing actions
+        function checkLoginAndProceed(url) {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            if (!isLoggedIn) {
+                alert('Please login or register to proceed');
+                window.location.href = 'auth.html?redirect=' + url;
+                return false;
+            }
+            window.location.href = url;
+            return true;
+        }
+
+        document.querySelectorAll('.tab').forEach((tab, index) => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                tab.classList.add('active');
+                document.querySelectorAll('.tab-content')[index].classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

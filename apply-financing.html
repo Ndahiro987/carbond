@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Financing - Auto Clan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        // Check if user is logged in
+        const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+        const userEmail = localStorage.getItem('userEmail');
+
+        if (!isLoggedIn) {
+            alert('Please login or register to apply for financing');
+            window.location.href = 'auth.html?redirect=apply-financing.html';
+        }
+
+        // Pre-fill email if logged in
+        if (userEmail) {
+            window.addEventListener('DOMContentLoaded', function() {
+                document.getElementById('email').value = userEmail;
+            });
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .form-header {
+            background: #0d1117;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .form-header h1 {
+            color: #fff;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .form-header p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 15px;
+        }
+
+        .form-header .header-icon {
+            width: 70px;
+            height: 70px;
+            background: #0066cc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .form-header .header-icon i {
+            font-size: 32px;
+            color: #fff;
+        }
+
+        .form-body {
+            padding: 40px;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0d1117;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-section-title i {
+            color: #0066cc;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .form-group label .required {
+            color: #e63946;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 16px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px 14px 45px;
+            font-size: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background: #fff;
+        }
+
+        .form-group select {
+            padding: 14px 16px 14px 45px;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23999' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+
+        .form-group input.error,
+        .form-group select.error {
+            border-color: #e63946;
+        }
+
+        .error-message {
+            color: #e63946;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-group input.error + .error-message,
+        .form-group select.error + .error-message {
+            display: block;
+        }
+
+        .income-display {
+            background: #f0f7ff;
+            border: 1px solid #0066cc;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-top: 8px;
+            font-size: 14px;
+            color: #0066cc;
+            font-weight: 500;
+        }
+
+        .terms-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .terms-checkbox input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #0066cc;
+            cursor: pointer;
+        }
+
+        .terms-checkbox label {
+            font-size: 14px;
+            color: #666;
+            cursor: pointer;
+            line-height: 1.5;
+        }
+
+        .terms-checkbox label a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .terms-checkbox label a:hover {
+            text-decoration: underline;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 102, 204, 0.4);
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .submit-btn i {
+            font-size: 18px;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #28a745;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .success-icon i {
+            font-size: 40px;
+            color: #fff;
+        }
+
+        .success-message h2 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .success-message p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .form-content {
+            display: block;
+        }
+
+        .form-content.hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 15px;
+            }
+
+            .form-body {
+                padding: 30px 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-header {
+                padding: 30px 20px;
+            }
+
+            .form-header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header" style="background: #0d1117; padding: 20px 0; position: sticky; top: 0; z-index: 100;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center;">
+            <a href="index.html" style="display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 700; color: #fff; text-decoration: none;">
+                <i class="fas fa-car" style="color: #0066cc;"></i>
+                <span>Auto Clan</span>
+            </a>
+            <nav style="display: flex; gap: 30px;">
+                <a href="index.html" style="color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500;">Home</a>
+                <a href="cars.html" style="color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500;">Cars</a>
+                <a href="loan-calculator.html" style="color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500;">Calculator</a>
+                <a href="services.html" style="color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500;">Services</a>
+                <a href="about.html" style="color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500;">About</a>
+                <a href="contact.html" style="color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500;">Contact</a>
+            </nav>
+        </div>
+    </header>
+    <div class="form-container">
+        <div class="form-header">
+            <div class="header-icon">
+                <i class="fas fa-file-signature"></i>
+            </div>
+            <h1>Financing Application</h1>
+            <p>Complete the form below to apply for car financing</p>
+        </div>
+
+        <div class="form-body">
+            <div class="form-content" id="formContent">
+                <form id="financingForm">
+                    <div class="form-section">
+                        <div class="form-section-title">
+                            <i class="fas fa-user"></i>
+                            Personal Information
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Name <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                                </div>
+                                <span class="error-message">Please enter your full name</span>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-envelope"></i>
+                                    <input type="email" id="email" placeholder="your@email.com" required>
+                                </div>
+                                <span class="error-message">Please enter a valid email</span>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Phone Number <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-phone"></i>
+                                    <input type="tel" id="phone" placeholder="+256 772 123 456" required>
+                                </div>
+                                <span class="error-message">Please enter your phone number</span>
+                            </div>
+                            <div class="form-group">
+                                <label>National ID Number <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-id-card"></i>
+                                    <input type="text" id="nationalId" placeholder="CMxxxxxxxxxxxx" required>
+                                </div>
+                                <span class="error-message">Please enter your National ID</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="form-section-title">
+                            <i class="fas fa-briefcase"></i>
+                            Employment Information
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Employment Status <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-building"></i>
+                                    <select id="employmentStatus" required>
+                                        <option value="">Select status</option>
+                                        <option value="employed">Employed</option>
+                                        <option value="self-employed">Self-Employed</option>
+                                        <option value="business-owner">Business Owner</option>
+                                        <option value="civil-servant">Civil Servant</option>
+                                    </select>
+                                </div>
+                                <span class="error-message">Please select employment status</span>
+                            </div>
+                            <div class="form-group">
+                                <label>Monthly Income (UGX) <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    <input type="number" id="monthlyIncome" placeholder="Enter monthly income" required>
+                                </div>
+                                <span class="error-message">Please enter your monthly income</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="form-section-title">
+                            <i class="fas fa-car"></i>
+                            Vehicle Selection
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Select Car <span class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-car"></i>
+                                <select id="carSelected" required>
+                                    <option value="">Select a car</option>
+                                    <option value="rav4">Toyota RAV4 2.5L Hybrid - UGX 165,000,000</option>
+                                    <option value="harrier">Toyota Harrier 2.0T Premium - UGX 185,000,000</option>
+                                    <option value="prado">Toyota Prado TX 2.8D - UGX 225,000,000</option>
+                                    <option value="cx5">Mazda CX-5 2.5L Skyactiv - UGX 125,000,000</option>
+                                    <option value="xtrail">Nissan X-Trail 2.5L 4WD - UGX 135,000,000</option>
+                                    <option value="wish">Toyota Wish 1.8L Executive - UGX 75,000,000</option>
+                                    <option value="hiace">Toyota Hiace Van 2.8D - UGX 145,000,000</option>
+                                    <option value="noah">Toyota Noah Hybrid 1.8 - UGX 175,000,000</option>
+                                    <option value="forester">Subaru Forester 2.0i EyeSight - UGX 115,000,000</option>
+                                    <option value="crv">Honda CR-V 1.5L Turbo - UGX 145,000,000</option>
+                                </select>
+                            </div>
+                            <span class="error-message">Please select a car</span>
+                        </div>
+                    </div>
+
+                    <div class="terms-checkbox">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to the <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a>. I authorize Auto Clan to verify my information and check my credit history.</label>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <i class="fas fa-paper-plane"></i>
+                        Submit Application
+                    </button>
+                </form>
+            </div>
+
+            <div class="success-message" id="successMessage">
+                <div class="success-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h2>Application Submitted!</h2>
+                <p>Thank you for applying for financing with Auto Clan. Our team will review your application and contact you within 24-48 hours.</p>
+                <p>You will receive a confirmation email at <strong id="confirmEmail"></strong></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('financingForm');
+        const formContent = document.getElementById('formContent');
+        const successMessage = document.getElementById('successMessage');
+        const submitBtn = document.getElementById('submitBtn');
+
+        const fields = [
+            { id: 'fullName', type: 'text' },
+            { id: 'email', type: 'email' },
+            { id: 'phone', type: 'tel' },
+            { id: 'nationalId', type: 'text' },
+            { id: 'employmentStatus', type: 'select' },
+            { id: 'monthlyIncome', type: 'number' },
+            { id: 'carSelected', type: 'select' }
+        ];
+
+        fields.forEach(field => {
+            const element = document.getElementById(field.id);
+            
+            element.addEventListener('blur', () => validateField(field.id));
+            element.addEventListener('input', () => {
+                if (element.classList.contains('error')) {
+                    validateField(field.id);
+                }
+            });
+        });
+
+        function validateField(fieldId) {
+            const element = document.getElementById(fieldId);
+            let isValid = true;
+
+            if (fieldId === 'email') {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                isValid = emailRegex.test(element.value);
+            } else if (fieldId === 'phone') {
+                isValid = element.value.length >= 10;
+            } else if (fieldId === 'nationalId') {
+                isValid = element.value.length >= 8;
+            } else if (fieldId === 'monthlyIncome') {
+                isValid = parseFloat(element.value) > 0;
+            } else {
+                isValid = element.value.trim() !== '';
+            }
+
+            if (isValid) {
+                element.classList.remove('error');
+            } else {
+                element.classList.add('error');
+            }
+
+            return isValid;
+        }
+
+        function validateForm() {
+            let isValid = true;
+
+            fields.forEach(field => {
+                const result = validateField(field.id);
+                if (!result) {
+                    isValid = false;
+                }
+            });
+
+            const terms = document.getElementById('terms');
+            if (!terms.checked) {
+                isValid = false;
+                alert('Please agree to the Terms and Conditions');
+            }
+
+            return isValid;
+        }
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (!validateForm()) {
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+
+            setTimeout(() => {
+                const email = document.getElementById('email').value;
+                
+                // Save application to localStorage
+                const application = {
+                    id: Date.now(),
+                    name: document.getElementById('fullName').value,
+                    email: email,
+                    phone: document.getElementById('phone').value,
+                    idNumber: document.getElementById('nationalId').value,
+                    employment: document.getElementById('employment').value,
+                    income: parseFloat(document.getElementById('monthlyIncome').value),
+                    car: document.getElementById('carSelect').value,
+                    amount: parseFloat(document.getElementById('carSelect').value.split('|')[1]) || 0,
+                    status: 'pending',
+                    date: new Date().toISOString().split('T')[0]
+                };
+                
+                // Get existing applications
+                let applications = JSON.parse(localStorage.getItem('financingApplications') || '[]');
+                applications.push(application);
+                localStorage.setItem('financingApplications', JSON.stringify(applications));
+                
+                document.getElementById('confirmEmail').textContent = email;
+                
+                formContent.classList.add('hidden');
+                successMessage.classList.add('show');
+            }, 1500);
+        });
+    </script>
+
+    <div style="max-width: 700px; margin: 0 auto 40px; display: flex; gap: 15px; flex-wrap: wrap; justify-content: center;">
+        <a href="cars.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; background: #0066cc; color: #fff; text-decoration: none; border-radius: 10px; font-weight: 600;">
+            <i class="fas fa-car"></i> Browse Cars
+        </a>
+        <a href="loan-calculator.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; background: #0d1117; color: #fff; text-decoration: none; border-radius: 10px; font-weight: 600;">
+            <i class="fas fa-calculator"></i> Calculator
+        </a>
+        <a href="contact.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; background: #0d1117; color: #fff; text-decoration: none; border-radius: 10px; font-weight: 600;">
+            <i class="fas fa-envelope"></i> Contact
+        </a>
+    </div>
+</body>
+</html>
